@@ -1,0 +1,77 @@
+{
+  "clauses": [
+    {
+      "excerpt": "individually zero",
+      "id": "zero-latent-diagonal",
+      "lean_fragment": "(∀ a i j, s a i * l i j * s a j = 0) ∧ (∀ i, l i i = 0)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "written-result",
+  "producer_operation": "site-publication-a4cdc73e18ec392bb5a2ce8830dcee87cbbe4d6b",
+  "reading": {
+    "en": {
+      "contribution": "Verify the two exact vanishing conclusions with the column normalization explicit.",
+      "credit": "The intermediate claim and proof idea appear in the proof of Theorem 12 by Rout, Bhattacharya and Horodecki.",
+      "motivation": "Isolate the diagonal implication used in the noiseless exclusion argument.",
+      "statement": "For every nonnegative normalized three-by-three latent law and every common five-by-three column-stochastic map, if the output joint probability matrix has zero diagonal, then each nonnegative summand in an observed diagonal entry is zero and each of the three latent diagonal probabilities is zero.",
+      "title": "Zero observed diagonal in the common qutrit model"
+    },
+    "zh": {
+      "contribution": "在明确的列归一化条件下核验两个消失结论。",
+      "credit": "这一中间结论及其论证见 Rout、Bhattacharya 与 Horodecki 的定理 12 证明。",
+      "motivation": "明确无噪声排除论证中使用的对角线结论。",
+      "statement": "对任意非负归一化的三乘三潜变量联合分布和两方共用的五乘三列随机矩阵，若输出联合概率矩阵的对角元全为零，则每个输出对角元中的非负加项均为零，三个潜变量对角概率也均为零。",
+      "title": "共同三能级模型中的输出零对角线"
+    }
+  },
+  "repository": "lean4human/L4H-20261227-141143-CAB6-CommonQutritModelZeroDiagonal",
+  "review_scope": {
+    "boundary_cases": "Matrix entries and latent probabilities may vanish. Column normalization guarantees a positive entry somewhere in each column.",
+    "correspondence": {
+      "conclusion": "All of the terms in the diagonal output sums vanish, and all latent diagonal probabilities vanish.",
+      "correspondence": "A single term is bounded by the sum of nonnegative terms. Each stochastic column has a positive entry, which forces its associated latent diagonal weight to vanish.",
+      "definitions": "The accepted target defines the column-stochastic map, nonnegative normalized latent law and common-map output formula.",
+      "hypotheses": "Every observed diagonal output entry vanishes. The same five-output map is column normalized and nonnegative on both sides of the three-label law.",
+      "reviewer": "site-review-bEd_H5zOD_BAti4KpCFY9X24hytHiaCpLTWYPXS7rv0",
+      "scope": "The quantified intermediate implication under the exact same-map model with three latent labels and five observed outcomes.",
+      "source_statement": "The consequence of the nonnegative diagonal sums in Equation 42 and its following paragraph."
+    },
+    "dependencies": "Equations 39 through 42. The result precedes the final infeasibility step of Theorem 12.",
+    "domains": "Finite real probability arrays, with three latent labels and five observed outcomes.",
+    "nonvacuity": "For example, a deterministic injective three-to-five map and an off-diagonal latent law give zero observed diagonal.",
+    "preparer": "site-publication-a4cdc73e18ec392bb5a2ce8830dcee87cbbe4d6b",
+    "reviewer": "site-review-bEd_H5zOD_BAti4KpCFY9X24hytHiaCpLTWYPXS7rv0",
+    "source_sha256": "52a4a9d20520035c3420836ca042a8ec6b582f044dad533df4623f52dfe5850b",
+    "target_digest": "59f4d5fc023076796499c86189b8856e1b40ec0add5a31ca31b621bb37c17ede"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Sumit Rout",
+      "Some Sankar Bhattacharya",
+      "Paweł Horodecki"
+    ],
+    "locator": "Section IV.B.1, Equation 42 and latent diagonal consequence, PDF page 28",
+    "path": "README.md",
+    "prior_credit": "The statement and source data are by Rout, Bhattacharya and Horodecki.",
+    "revision": "a4cdc73e18ec392bb5a2ce8830dcee87cbbe4d6b",
+    "sha256": "52a4a9d20520035c3420836ca042a8ec6b582f044dad533df4623f52dfe5850b"
+  },
+  "source_digest": "52a4a9d20520035c3420836ca042a8ec6b582f044dad533df4623f52dfe5850b",
+  "sources": {
+    "README.md": {
+      "sha256": "52a4a9d20520035c3420836ca042a8ec6b582f044dad533df4623f52dfe5850b"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen scoped BigOperators\ndef routColumnStochastic (s : Fin 5 → Fin 3 → ℝ) : Prop :=\n  (∀ a i, 0 ≤ s a i) ∧ ∀ i, (∑ a : Fin 5, s a i) = 1\n\ndef routLatentLaw (l : Fin 3 → Fin 3 → ℝ) : Prop :=\n  (∀ i j, 0 ≤ l i j) ∧ (∑ i : Fin 3, ∑ j : Fin 3, l i j) = 1\n\ndef routSameMapProbability (s : Fin 5 → Fin 3 → ℝ)\n    (l : Fin 3 → Fin 3 → ℝ) (a b : Fin 5) : ℝ :=\n  ∑ i : Fin 3, ∑ j : Fin 3, s a i * l i j * s b j\n\n/-- The nonnegative diagonal summands and latent diagonal in v2 Eq. (42). -/\ndef wishpool_target_prop : Prop :=\n  ∀ (s : Fin 5 → Fin 3 → ℝ) (l : Fin 3 → Fin 3 → ℝ),\n    routColumnStochastic s →\n    routLatentLaw l →\n    (∀ a, routSameMapProbability s l a a = 0) →\n      (∀ a i j, s a i * l i j * s a j = 0) ∧ (∀ i, l i i = 0)\n",
+    "state": "preparing",
+    "target_digest": "59f4d5fc023076796499c86189b8856e1b40ec0add5a31ca31b621bb37c17ede"
+  },
+  "target_id": "proposition"
+}

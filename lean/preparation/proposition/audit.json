@@ -1,0 +1,25 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Columns with some zero entries are covered by choosing a positive coordinate. The argument never divides by a coordinate whose positivity was not established.",
+      "clause": "zero-latent-diagonal",
+      "conclusion": "Each product must vanish. For a fixed latent index choose a positive entry of its column; its square times the latent diagonal entry is zero, forcing that diagonal entry to vanish.",
+      "definitions": "Every observed diagonal summand has the same row of S at both ends and a latent entry in the middle, giving a nonnegative product.",
+      "dependencies": "The result uses the common map in Equation 41 and the termwise expansion in Equation 42. It does not need the other numerical entries of Equation 38.",
+      "hypotheses": "Nonnegativity permits a termwise conclusion from a zero sum. The column sums equal one, so each latent column has at least one strictly positive coordinate.",
+      "nonvacuity": "A latent law supported on two distinct labels with disjoint deterministic outputs satisfies the observed zero diagonal and witnesses admissibility.",
+      "quantifiers": "The assertion is for every nonnegative normalized latent law and every column-stochastic map, with all five output diagonal equalities in the premise.",
+      "scope_and_credit": "The general intermediate conclusion is written immediately after Equation 42 on PDF page 28 and supports Theorem 12 without duplicating the complete exclusion.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "0d223c02f3af9bdf9c81bf1a178fed290dc40ba5804abb6d24a4e36ec9a9ecb1",
+  "repository": "lean4human/L4H-20261227-141143-CAB6-CommonQutritModelZeroDiagonal",
+  "reviewer_operation": "site-review-bEd_H5zOD_BAti4KpCFY9X24hytHiaCpLTWYPXS7rv0",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The assertion is for every nonnegative normalized latent law and every column-stochastic map, with all five output diagonal equalities in the premise. Every observed diagonal summand has the same row of S at both ends and a latent entry in the middle, giving a nonnegative product. Nonnegativity permits a termwise conclusion from a zero sum. The column sums equal one, so each latent column has at least one strictly positive coordinate. Each product must vanish. For a fixed latent index choose a positive entry of its column; its square times the latent diagonal entry is zero, forcing that diagonal entry to vanish. Columns with some zero entries are covered by choosing a positive coordinate. The argument never divides by a coordinate whose positivity was not established. A latent law supported on two distinct labels with disjoint deterministic outputs satisfies the observed zero diagonal and witnesses admissibility. The result uses the common map in Equation 41 and the termwise expansion in Equation 42. It does not need the other numerical entries of Equation 38. The general intermediate conclusion is written immediately after Equation 42 on PDF page 28 and supports Theorem 12 without duplicating the complete exclusion.",
+  "source_digest": "52a4a9d20520035c3420836ca042a8ec6b582f044dad533df4623f52dfe5850b",
+  "target_id": "proposition"
+}
