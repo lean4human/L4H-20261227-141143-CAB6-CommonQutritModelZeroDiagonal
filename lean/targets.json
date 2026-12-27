@@ -12,20 +12,6 @@
   "targets": {
     "proposition": {
       "kind": "written-result",
-      "state": "preparing",
-      "target_digest": "59f4d5fc023076796499c86189b8856e1b40ec0add5a31ca31b621bb37c17ede",
-      "source": {
-        "revision": "a4cdc73e18ec392bb5a2ce8830dcee87cbbe4d6b",
-        "path": "README.md",
-        "sha256": "52a4a9d20520035c3420836ca042a8ec6b582f044dad533df4623f52dfe5850b",
-        "authors": [
-          "Sumit Rout",
-          "Some Sankar Bhattacharya",
-          "Paweł Horodecki"
-        ],
-        "locator": "Section IV.B.1, Equation 42 and latent diagonal consequence, PDF page 28",
-        "prior_credit": "The statement and source data are by Rout, Bhattacharya and Horodecki."
-      },
       "reading": {
         "en": {
           "statement": "For every nonnegative normalized three-by-three latent law and every common five-by-three column-stochastic map, if the output joint probability matrix has zero diagonal, then each nonnegative summand in an observed diagonal entry is zero and each of the three latent diagonal probabilities is zero.",
@@ -37,7 +23,45 @@
           "title": "共同三能级模型中的输出零对角线",
           "value": "在明确的列归一化条件下核验两个消失结论。"
         }
-      }
+      },
+      "review": {
+        "boundary_cases": "Matrix entries and latent probabilities may vanish. Column normalization guarantees a positive entry somewhere in each column.",
+        "correspondence": {
+          "conclusion": "All of the terms in the diagonal output sums vanish, and all latent diagonal probabilities vanish.",
+          "correspondence": "A single term is bounded by the sum of nonnegative terms. Each stochastic column has a positive entry, which forces its associated latent diagonal weight to vanish.",
+          "definitions": "The accepted target defines the column-stochastic map, nonnegative normalized latent law and common-map output formula.",
+          "hypotheses": "Every observed diagonal output entry vanishes. The same five-output map is column normalized and nonnegative on both sides of the three-label law.",
+          "reviewer": "site-review-bEd_H5zOD_BAti4KpCFY9X24hytHiaCpLTWYPXS7rv0",
+          "scope": "The quantified intermediate implication under the exact same-map model with three latent labels and five observed outcomes.",
+          "source_statement": "The consequence of the nonnegative diagonal sums in Equation 42 and its following paragraph."
+        },
+        "dependencies": "Equations 39 through 42. The result precedes the final infeasibility step of Theorem 12.",
+        "domains": "Finite real probability arrays, with three latent labels and five observed outcomes.",
+        "evidence": {
+          "audit_sha256": "bfc970dcb6e7405f627b8bc92fc16983d500b86ec785bbf3abe011dd22a8bb37",
+          "owner_pull_request": 1,
+          "proposal_sha256": "0d223c02f3af9bdf9c81bf1a178fed290dc40ba5804abb6d24a4e36ec9a9ecb1"
+        },
+        "nonvacuity": "For example, a deterministic injective three-to-five map and an off-diagonal latent law give zero observed diagonal.",
+        "preparer": "site-publication-a4cdc73e18ec392bb5a2ce8830dcee87cbbe4d6b",
+        "reviewer": "site-review-bEd_H5zOD_BAti4KpCFY9X24hytHiaCpLTWYPXS7rv0",
+        "source_sha256": "52a4a9d20520035c3420836ca042a8ec6b582f044dad533df4623f52dfe5850b",
+        "target_digest": "59f4d5fc023076796499c86189b8856e1b40ec0add5a31ca31b621bb37c17ede"
+      },
+      "source": {
+        "authors": [
+          "Sumit Rout",
+          "Some Sankar Bhattacharya",
+          "Paweł Horodecki"
+        ],
+        "locator": "Section IV.B.1, Equation 42 and latent diagonal consequence, PDF page 28",
+        "path": "README.md",
+        "prior_credit": "The statement and source data are by Rout, Bhattacharya and Horodecki.",
+        "revision": "a4cdc73e18ec392bb5a2ce8830dcee87cbbe4d6b",
+        "sha256": "52a4a9d20520035c3420836ca042a8ec6b582f044dad533df4623f52dfe5850b"
+      },
+      "state": "ready",
+      "target_digest": "59f4d5fc023076796499c86189b8856e1b40ec0add5a31ca31b621bb37c17ede"
     }
   }
 }
