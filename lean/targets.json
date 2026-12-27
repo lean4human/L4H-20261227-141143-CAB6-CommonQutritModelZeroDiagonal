@@ -9,5 +9,35 @@
   "harness_revision": "2013bfc6f06d0a547d796402183209880f496026",
   "repository": "lean4human/L4H-20261227-141143-CAB6-CommonQutritModelZeroDiagonal",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "written-result",
+      "state": "preparing",
+      "target_digest": "59f4d5fc023076796499c86189b8856e1b40ec0add5a31ca31b621bb37c17ede",
+      "source": {
+        "revision": "a4cdc73e18ec392bb5a2ce8830dcee87cbbe4d6b",
+        "path": "README.md",
+        "sha256": "52a4a9d20520035c3420836ca042a8ec6b582f044dad533df4623f52dfe5850b",
+        "authors": [
+          "Sumit Rout",
+          "Some Sankar Bhattacharya",
+          "Paweł Horodecki"
+        ],
+        "locator": "Section IV.B.1, Equation 42 and latent diagonal consequence, PDF page 28",
+        "prior_credit": "The statement and source data are by Rout, Bhattacharya and Horodecki."
+      },
+      "reading": {
+        "en": {
+          "statement": "For every nonnegative normalized three-by-three latent law and every common five-by-three column-stochastic map, if the output joint probability matrix has zero diagonal, then each nonnegative summand in an observed diagonal entry is zero and each of the three latent diagonal probabilities is zero.",
+          "title": "Zero observed diagonal in the common qutrit model",
+          "value": "Verify the two exact vanishing conclusions with the column normalization explicit."
+        },
+        "zh": {
+          "statement": "对任意非负归一化的三乘三潜变量联合分布和两方共用的五乘三列随机矩阵，若输出联合概率矩阵的对角元全为零，则每个输出对角元中的非负加项均为零，三个潜变量对角概率也均为零。",
+          "title": "共同三能级模型中的输出零对角线",
+          "value": "在明确的列归一化条件下核验两个消失结论。"
+        }
+      }
+    }
+  }
 }
